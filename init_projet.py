@@ -6,32 +6,40 @@ HTML_FICHIER = """<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projet</title>
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
-    <h1>Bonjour</h1>
+    <main>
+        <h1>Bonjour</h1>
+    </main>
     <script src="./assets/js/script.js"></script>
 </body>
 </html>"""
 
-CSS_FICHIER = "* { margin: 0; padding: 0; }"
-JS_FICHIER = 'console.log("script charge")'
+CSS_FICHIER = """* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}"""
 
-root = tk.Tk()
-chemin = filedialog.askdirectory(title="Choisir un dossier")
+JS_FICHIER = """console.log("script charge")"""
 
-if chemin == "":
-    print("Annulé")
+chemin = filedialog.askdirectory(title="Choisir le dossier du projet")
+if not chemin:
+    print("Aucun dossier sélectionné.")
 else:
-    for nom in ["img", "css", "js"]:
-        os.makedirs(os.path.join(chemin, "assets", nom), exist_ok=True)
+    dossier_cible = chemin 
+    dossiers = [os.path.join(dossier_cible, "assets", "img"), os.path.join(dossier_cible, "assets", "css"), os.path.join(dossier_cible, "assets", "js")]
+    
+    for dossier in dossiers:
+        os.makedirs(dossier, exist_ok=True) 
+    
+    fichiers = {os.path.join(dossier_cible, "index.html"): HTML_FICHIER, os.path.join(dossier_cible, "assets", "css", "style.css"): CSS_FICHIER, os.path.join(dossier_cible, "assets", "js", "script.js"): JS_FICHIER} 
+    for fichier, contenu in fichiers.items():
+        with open(fichier, "w", encoding="utf-8") as f:
+            f.write(contenu)  
+        print(f"{fichier} créé")
 
-    with open(os.path.join(chemin, "index.html"), "w", encoding="utf-8") as f:
-        f.write(HTML_FICHIER)
-    with open(os.path.join(chemin, "assets", "css", "style.css"), "w", encoding="utf-8") as f:
-        f.write(CSS_FICHIER)
-    with open(os.path.join(chemin, "assets", "js", "script.js"), "w", encoding="utf-8") as f:
-        f.write(JS_FICHIER)
-
-    print("Projet créé dans", chemin)
+    print(f"\nStructure prête dans : {dossier_cible}")
