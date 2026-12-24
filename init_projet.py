@@ -11,14 +11,43 @@ HTML_FICHIER = """<!DOCTYPE html>
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
+    <header>
+        <nav>
+        </nav>
+    </header>
+
     <main>
-        <h1>Bonjour</h1>
+        <section>
+        </section>
     </main>
+    
+    <footer>
+    </footer>
+    
     <script src="./assets/js/script.js"></script>
 </body>
 </html>"""
 
-CSS_FICHIER = """* {
+CSS_FICHIER = """@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+    --primary-color: #2F2FA2;
+    --secondary-color: #242582;
+    --tertiary-color: #553D67;
+    --quaternary-color: #99738E;
+    --accent-color: #F64C72;
+
+    --font-tiny: 0.75rem;
+    --font-small: 0.875rem;
+    --font-regular: 1rem;
+    --font-medium: 1.25rem;
+    --font-big: 1.75rem;
+    --font-huge: 2.5rem;
+    --font-giant: 3.5rem;
+    --font: "Inter";
+}
+
+* {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
